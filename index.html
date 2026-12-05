@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صالون دادي | حلاقة رجالية</title>
+<meta name="description" content="صالون دادي: حلاقة وتشذيب لحية وعناية بالرجال. تواصل معنا عبر واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16302b; --mint:#8fd6bd; --paper:#fbfaf6; --brass:#b8862f; --red:#b3372f;
+  --line:#dcd8cc;
+  --display:'Reem Kufi','Tajawal',Tahoma,sans-serif;
+  --body:'Tajawal',Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.8;font-size:18px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+/* hero: tile floor + barber pole */
+.hero{
+  background:
+    conic-gradient(var(--mint) 25%, #fff 0 50%, var(--mint) 0 75%, #fff 0) 0 0/56px 56px;
+  padding:56px 0;
+}
+.hero .card{
+  background:var(--ink);color:var(--paper);
+  padding:44px 28px 36px;position:relative;text-align:center;
+  border-radius:6px;
+}
+.pole{position:absolute;top:0;right:0;left:0;height:12px;border-radius:6px 6px 0 0;
+  background:repeating-linear-gradient(135deg,var(--red) 0 14px,#fff 14px 28px,#2f5f9a 28px 42px,#fff 42px 56px)}
+h1{font-family:var(--display);font-size:clamp(46px,13vw,88px);line-height:1.15;font-weight:700}
+.tag{font-size:20px;color:var(--mint);margin-top:6px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:13px 26px;border-radius:4px;text-decoration:none;font-weight:700;font-size:18px;border:2px solid var(--brass)}
+.btn.main{background:#25a35a;border-color:#25a35a;color:#fff}
+.btn.alt{color:var(--paper)}
+.btn:hover{filter:brightness(1.1)}
+
+section{padding:56px 0}
+h2{font-family:var(--display);font-size:34px;margin-bottom:20px}
+
+/* price list, like a menu board */
+.menu{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.menu li{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.menu .name{font-weight:700;font-size:20px}
+.menu .note{color:#5a6b66;font-size:16px;display:block;font-weight:400}
+.menu .dots{flex:1;border-bottom:2px dotted #b9b5a6;transform:translateY(-5px)}
+.menu .price{font-family:var(--display);font-size:24px;color:var(--brass);white-space:nowrap}
+
+.hours{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 22px}
+.hours div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.hours div:last-child{border:0}
+.closed{color:var(--red);font-weight:700}
+
+.contact{background:var(--ink);color:var(--paper);text-align:center}
+.contact p{margin-bottom:8px}
+.num{font-family:var(--display);font-size:32px;direction:ltr;unicode-bidi:isolate;display:inline-block}
+footer{text-align:center;padding:22px;font-size:15px;color:#5a6b66}
+@media (prefers-reduced-motion:no-preference){
+  .pole{background-size:200% 100%;animation:spin 6s linear infinite}
+  @keyframes spin{to{background-position:112px 0}}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="card">
+      <div class="pole" aria-hidden="true"></div>
+      <h1>صالون دادي</h1>
+      <p class="tag">حلاقة رجالية بيد الخبرة، وبلا تعقيد</p>
+      <div class="btns">
+        <a class="btn main" href="https://wa.me/212783919350?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF" target="_blank" rel="noopener">احجز عبر واتساب</a>
+        <a class="btn alt" href="tel:+212783919350">اتصل بنا</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="services">
+    <div class="wrap">
+      <h2>الخدمات والأثمنة</h2>
+      <ul class="menu">
+        <li><span class="name">حلاقة عادية</span><span class="dots"></span><span class="price">30 د.م</span></li>
+        <li><span class="name">تشذيب اللحية<span class="note">بالموسى والمنشفة الساخنة</span></span><span class="dots"></span><span class="price">20 د.م</span></li>
+        <li><span class="name">حلاقة + لحية</span><span class="dots"></span><span class="price">45 د.م</span></li>
+        <li><span class="name">حلاقة الأطفال</span><span class="dots"></span><span class="price">25 د.م</span></li>
+        <li><span class="name">صباغة الشعر أو اللحية</span><span class="dots"></span><span class="price">50 د.م</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="hours" style="padding-top:0">
+    <div class="wrap">
+      <h2>أوقات العمل</h2>
+      <div class="hours">
+        <div><span>من الإثنين إلى السبت</span><span>09:00 – 21:00</span></div>
+        <div><span>الأحد</span><span class="closed">مغلق</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>حجز موعد</h2>
+      <p>أرسل لنا رسالة على واتساب وسنرد عليك في أقرب وقت.</p>
+      <a class="num" href="tel:+212783919350">+212 783 919 350</a>
+      <div class="btns">
+        <a class="btn main" href="https://wa.me/212783919350" target="_blank" rel="noopener">افتح واتساب</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© صالون دادي</footer>
+</body>
+</html>
