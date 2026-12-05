@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حجز موعد | صالون دادي</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16302b;--mint:#8fd6bd;--paper:#fbfaf6;--brass:#b8862f;--line:#dcd8cc;
+--display:'Reem Kufi','Tajawal',Tahoma,sans-serif;--body:'Tajawal',Tahoma,Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:18px;line-height:1.7}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+header{background:var(--ink);color:var(--paper);padding:22px 20px;text-align:center}
+header h1{font-family:var(--display);font-size:34px;line-height:1.3}
+header a{color:var(--mint);font-size:15px}
+main{max-width:560px;margin:0 auto;padding:20px}
+h2{font-family:var(--display);font-size:22px;margin:26px 0 10px}
+.grid{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:6px;padding:10px 14px;cursor:pointer;text-align:center;min-height:46px}
+.chip small{display:block;color:var(--brass);font-weight:700;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip[aria-pressed="true"] small{color:var(--mint)}
+.times .chip{min-width:84px;padding:8px 10px}
+input{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+.send{display:block;width:100%;margin-top:26px;padding:16px;font:inherit;font-weight:700;font-size:20px;color:#fff;background:#25a35a;border:0;border-radius:6px;cursor:pointer}
+.err{color:#b3372f;font-weight:700;min-height:28px;margin-top:10px}
+.note{font-size:15px;color:#5a6b66;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>احجز موعدك</h1>
+  <a href="index.html">الرجوع إلى صالون دادي</a>
+</header>
+<main>
+  <h2>الخدمة</h2>
+  <div class="grid" id="services"></div>
+
+  <h2>اليوم</h2>
+  <div class="grid" id="days"></div>
+
+  <h2>الوقت</h2>
+  <div class="grid times" id="times"></div>
+
+  <h2>اسمك</h2>
+  <input id="name" type="text" autocomplete="name" placeholder="مثال: يوسف">
+
+  <button class="send" id="send" type="button">أرسل الحجز عبر واتساب</button>
+  <div class="err" id="err" role="alert"></div>
+  <p class="note">الحجز كيوصلنا فرسالة واتساب، وكنأكدو معاك الموعد فأقرب وقت.</p>
+</main>
+
+<script>
+var PHONE = "212783919350";
+var SERVICES = [
+  {n:"حلاقة عادية",p:30},{n:"تشذيب اللحية",p:20},{n:"حلاقة + لحية",p:45},
+  {n:"حلاقة الأطفال",p:25},{n:"صباغة",p:50}
+];
+var OPEN = 9, CLOSE = 21;
+var sel = {service:null, day:null, time:null};
+
+function chip(parent, html, onPick){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed","false");
+  b.innerHTML = html;
+  b.onclick = function(){
+    Array.prototype.forEach.call(parent.children, function(c){c.setAttribute("aria-pressed","false")});
+    b.setAttribute("aria-pressed","true"); onPick();
+  };
+  parent.appendChild(b);
+}
+function fmtDay(d){
+  return d.toLocaleDateString("ar-MA-u-nu-latn",{weekday:"long",day:"numeric",month:"long"});
+}
+
+var sv = document.getElementById("services");
+SERVICES.forEach(function(s){
+  chip(sv, s.n + "<small>" + s.p + " د.م</small>", function(){sel.service = s});
+});
+
+var dv = document.getElementById("days");
+var today = new Date(), added = 0, i = 0;
+while(added < 7){
+  var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+  i++;
+  if(d.getDay() === 0) continue;
+  added++;
+  (function(d){
+    chip(dv, fmtDay(d), function(){sel.day = d; sel.time = null; buildTimes()});
+  })(d);
+}
+
+function buildTimes(){
+  var tv = document.getElementById("times");
+  tv.innerHTML = "";
+  var now = new Date();
+  var isToday = sel.day && sel.day.toDateString() === now.toDateString();
+  for(var m = OPEN*60; m < CLOSE*60; m += 30){
+    if(isToday && m <= now.getHours()*60 + now.getMinutes() + 30) continue;
+    var t = ("0"+Math.floor(m/60)).slice(-2) + ":" + ("0"+(m%60)).slice(-2);
+    (function(t){ chip(tv, t, function(){sel.time = t}); })(t);
+  }
+  if(!tv.children.length) tv.textContent = "ما بقاو حتى أوقات اليوم، اختار نهار آخر.";
+}
+buildTimes();
+
+var nameEl = document.getElementById("name");
+try{ nameEl.value = localStorage.getItem("dadi-name") || ""; }catch(e){}
+
+document.getElementById("send").onclick = function(){
+  var err = document.getElementById("err");
+  var name = nameEl.value.trim();
+  if(!sel.service){ err.textContent = "اختار الخدمة."; return; }
+  if(!sel.day){ err.textContent = "اختار اليوم."; return; }
+  if(!sel.time){ err.textContent = "اختار الوقت."; return; }
+  if(!name){ err.textContent = "كتب اسمك."; nameEl.focus(); return; }
+  err.textContent = "";
+  try{ localStorage.setItem("dadi-name", name); }catch(e){}
+  var msg = "السلام، بغيت نحجز موعد فصالون دادي:\n" +
+    "الاسم: " + name + "\n" +
+    "الخدمة: " + sel.service.n + " (" + sel.service.p + " د.م)\n" +
+    "اليوم: " + fmtDay(sel.day) + "\n" +
+    "الوقت: " + sel.time;
+  window.location.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
+};
+</script>
+</body>
+</html>
